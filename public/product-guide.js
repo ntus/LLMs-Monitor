@@ -2,11 +2,11 @@
 (function(root){
  const GUIDE={
   "en": {
-    "eyebrow": "USER GUIDE / v1.145.12",
+    "eyebrow": "USER GUIDE / Web v1.145.18",
     "title": "LLMs Monitor user guide",
     "intro": "Read the first three chapters for the overall picture, then use the detailed chapters as needed.",
     "toc": "Contents",
-    "revision": "Revised 25 November 2026 · Web and Chrome/Edge v1.145.12",
+    "revision": "Revised 2 December 2026 · Web v1.145.18 · Manual Chrome/Edge download v1.145.12",
     "chapters": [
       {
         "id": "overview",
@@ -55,7 +55,7 @@
           },
           {
             "type": "note",
-            "text": "Web app and manual Chrome/Edge download: v1.145.12. The unpacked edition is available from Setup."
+            "text": "The web app is v1.145.18. The manual Chrome/Edge download in Setup is v1.145.12."
           },
           {
             "type": "p",
@@ -757,11 +757,11 @@
     ]
   },
   "ja": {
-    "eyebrow": "USER GUIDE / v1.145.12",
+    "eyebrow": "USER GUIDE / Web v1.145.18",
     "title": "LLMsモニター 取扱説明書",
     "intro": "最初の3章で全体像と基本操作をつかみ、後半は必要な機能の詳細を調べるときに使ってください。",
     "toc": "目次",
-    "revision": "2026年11月25日改訂 · Web／Chrome・Edge v1.145.12",
+    "revision": "2026年12月2日改訂 · Web v1.145.18 · Chrome／Edge手動配布版 v1.145.12",
     "chapters": [
       {
         "id": "overview",
@@ -810,7 +810,7 @@
           },
           {
             "type": "note",
-            "text": "WebアプリとChrome／Edgeの手動配布版はv1.145.12です。セットアップから手動配布版を導入できます。"
+            "text": "Webアプリはv1.145.18です。セットアップから入手できるChrome／Edgeの手動配布版はv1.145.12です。"
           },
           {
             "type": "p",
@@ -1433,7 +1433,7 @@
             "items": [
               "更新前に、現在の画面と拡張機能の版、読み込んでいるフォルダーを確認します。重要な作業メモは書き出します。",
               "更新は同じLLMs-Monitorフォルダーへ行います。アンインストールや毎回別名のフォルダーを増やす方法は避けます。",
-              "v1.145.12へ更新するには、このサイトからZIPを保存し、現在の読込先をバックアップしてから同じフォルダーの中身を差し替え、拡張機能とこのページを再読み込みします。Mac更新ツールv1.0.1は別のGitHub配信元を参照するため、その「最新版」表示は本番サイトの版を示しません。",
+              "手動配布版v1.145.12を導入するには、このサイトからZIPを保存し、現在の読込先をバックアップしてから同じフォルダーの中身を差し替え、拡張機能とこのページを再読み込みします。Mac更新ツールv1.0.1は別のGitHub配信元を参照するため、その「最新版」表示は本番サイトの版を示しません。",
               "拡張機能とモニターの再読み込み後に版と取得状態を確認します。作業中の会話を更新のためだけに再読込しません。",
               "問題があれば更新アプリの復元手順で前のファイルへ戻します。コードのバックアップと、ブラウザーに保存した利用データの移行は別です。"
             ]
