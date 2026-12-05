@@ -2,9 +2,9 @@ Canonical guide / 正本: https://github.com/ntus/LLMs-Monitor/blob/main/README.
 
 # LLMs Monitor / LLMs モニター
 
-The web app is v1.145.18. The manual Chrome/Edge download in Setup is v1.145.12.
+The web app is v1.145.20. The manual Chrome/Edge download in Setup is v1.145.12.
 
-Webアプリはv1.145.18です。セットアップから入手できるChrome／Edgeの手動配布版はv1.145.12です。
+Webアプリはv1.145.20です。セットアップから入手できるChrome／Edgeの手動配布版はv1.145.12です。
 
 [Current site guide / 最新の取扱説明](https://llmsmonitor.ntus.org/manual.html#ja)
 

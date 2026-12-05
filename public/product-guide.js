@@ -2,11 +2,11 @@
 (function(root){
  const GUIDE={
   "en": {
-    "eyebrow": "USER GUIDE / Web v1.145.18",
+    "eyebrow": "USER GUIDE / Web v1.145.20",
     "title": "LLMs Monitor user guide",
     "intro": "Read the first three chapters for the overall picture, then use the detailed chapters as needed.",
     "toc": "Contents",
-    "revision": "Revised 2 December 2026 · Web v1.145.18 · Manual Chrome/Edge download v1.145.12",
+    "revision": "Revised 2 December 2026 · Web v1.145.20 · Manual Chrome/Edge download v1.145.12",
     "chapters": [
       {
         "id": "overview",
@@ -55,7 +55,7 @@
           },
           {
             "type": "note",
-            "text": "The web app is v1.145.18. The manual Chrome/Edge download in Setup is v1.145.12."
+            "text": "The web app is v1.145.20. The manual Chrome/Edge download in Setup is v1.145.12."
           },
           {
             "type": "p",
@@ -757,11 +757,11 @@
     ]
   },
   "ja": {
-    "eyebrow": "USER GUIDE / Web v1.145.18",
+    "eyebrow": "USER GUIDE / Web v1.145.20",
     "title": "LLMsモニター 取扱説明書",
     "intro": "最初の3章で全体像と基本操作をつかみ、後半は必要な機能の詳細を調べるときに使ってください。",
     "toc": "目次",
-    "revision": "2026年12月2日改訂 · Web v1.145.18 · Chrome／Edge手動配布版 v1.145.12",
+    "revision": "2026年12月2日改訂 · Web v1.145.20 · Chrome／Edge手動配布版 v1.145.12",
     "chapters": [
       {
         "id": "overview",
@@ -810,7 +810,7 @@
           },
           {
             "type": "note",
-            "text": "Webアプリはv1.145.18です。セットアップから入手できるChrome／Edgeの手動配布版はv1.145.12です。"
+            "text": "Webアプリはv1.145.20です。セットアップから入手できるChrome／Edgeの手動配布版はv1.145.12です。"
           },
           {
             "type": "p",
