@@ -306,3 +306,12 @@ html:fullscreen #cards>.card>.history{margin-top:auto}html:fullscreen #cards>.ca
 .recovery-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .recovery-link:disabled{cursor:wait;opacity:.7}
 .recovery-status{display:block;font-size:inherit;overflow-wrap:anywhere}
+
+.global-reset-notice:not([hidden]){
+ display:grid;gap:3px;margin-block:9px;padding:9px 11px;border-radius:8px;
+ background:#312711;color:#ffe4a0;border:1px solid #b78932;border-inline-start:4px solid #ffc451;
+ font-size:12px;line-height:1.4;text-decoration:none;overflow-wrap:anywhere;
+}
+.global-reset-notice span{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.global-reset-notice small{font-size:10px;color:#ffe8be}
+.global-reset-notice:is(:hover,:focus-visible){outline:2px solid #ffc451;outline-offset:2px}
