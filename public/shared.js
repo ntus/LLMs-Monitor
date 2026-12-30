@@ -1,10 +1,29 @@
 (function(root){
- const APP_VERSION='1.145.38';
+ const APP_VERSION='1.145.39';
  const HISTORY_LIMIT=10000,L=root.GlanceLocale||{language:()=> 'ja',t:key=>key,label:value=>String(value??''),locale:()=> 'ja-JP'},P=root.GlancePreferences||{visible:()=>['chatgpt','claude','gemini'],normalize:s=>({...s,usageDisplay:s.usageDisplay==='remaining'?'remaining':'used'})},S=root.GlanceProviderStatus||{view:()=>''},I=root.GlanceIntelligence||{view:()=>''};
  const services={chatgpt:{name:'ChatGPT',home:'https://chatgpt.com/',color:'#6dd8bf',mark:'◎',url:'https://chatgpt.com/settings/usage?tab=overview'},claude:{name:'Claude',home:'https://claude.ai/new',color:'#eda681',mark:'✳',url:'https://claude.ai/settings/usage'},gemini:{name:'Gemini',home:'https://gemini.google.com/app',color:'#93b3ff',mark:'✦',url:'https://gemini.google.com/usage'}};
  Object.assign(services,root.GlanceAdditional?.PROVIDERS||{});
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function viewData(data={},now=Date.now()){return Object.fromEntries(Object.entries(data).map(([id,s])=>{const expired=(s.windows||[]).some(w=>w.expired||w.resetAt&&Number(w.resetAt)<=now);return [id,expired?{...s,status:'error',refreshing:false,windows:s.windows.map(w=>w.expired||w.resetAt&&Number(w.resetAt)<=now?{...w,remaining:null,expired:true,reset:'リセット済み · 再取得待ち'}:w)}:s]}));}
+ // The official January 3, 2027 4pm Pacific cutoff is January 4, 09:00 JST.
+ // This promotion changes the rate of consumption, never the stored quota.
+ const holidayEnd=Date.parse('2027-01-04T09:00:00+09:00');
+ function halfRate(e){
+  return e?.label==='Claude 年末年始の利用特典'&&/^2\s*(?:倍\s*長持ち|[x×]\s*(?:longer|usage))$/i.test(e.value)&&
+   /^(?:0?1\s*月\s*0?3\s*日\s*に\s*終了|Ends\s+Jan(?:uary|\.)?\s+0?3)$/i.test(e.officialText||e.detail);
+ }
+ function holidayRow(s,ja,now){
+  if(now>=holidayEnd||s.status==='login')return '';
+  const w=s.windows?.find(item=>item.usageEvidence?.window==='seven_day'||/^(週間|今週|weekly|this week)$/i.test(item.label));
+  const amount=w&&!w.expired&&(!w.resetAt||w.resetAt>now)&&s.status!=='error'?percent(w.remaining):null;
+  const left=amount===null?null:s._usageDisplay==='used'?100-Math.round(amount):Math.round(amount);
+  const title=ja?'年末年始特典':'Holiday benefit',rate=ja?'消費量50%':'Half rate';
+  const hint=ja?'5時間枠・週間枠ともに消費は通常の半分です。週間使用率100%で上限に達します。換算値は特典中に使った場合の目安です。':'Both 5-hour and weekly usage count at half rate. The weekly limit is still 100%. The estimate assumes use during the offer.';
+  const note=left===null?(ja?'週間残量を確認中':'Weekly balance pending'):
+   ja?'週間残り '+left+'%（通常時の'+(left*2)+'%相当）':left+'% left this week ('+(left*2)+'% at normal rates)';
+  return '<div class="extra-row claude-half-rate" title="'+hint+'"><div class="extra-line"><span><a class="extra-action" href="https://claude.ai/settings/usage" target="_blank" rel="noopener noreferrer">🎁 '+title+' ⓘ</a></span><b>'+rate+'</b></div>'+
+    '<div><strong>'+note+'</strong></div><div class="extra-detail">'+(ja?'5時間・週間枠の消費が半分':'5-hour and weekly limits')+'<br>'+(ja?'1月4日 9:00 JSTまで':'Until Jan 4, 09:00 JST')+'</div></div>';
+ }
+ function viewData(data={},now=Date.now()){return Object.fromEntries(Object.entries(data).map(([id,s])=>{if(id==='claude'&&now>=holidayEnd&&s?.extras?.some(halfRate))s={...s,extras:s.extras.filter(e=>!halfRate(e))};const expired=(s.windows||[]).some(w=>w.expired||w.resetAt&&Number(w.resetAt)<=now);return [id,expired?{...s,status:'error',refreshing:false,windows:s.windows.map(w=>w.expired||w.resetAt&&Number(w.resetAt)<=now?{...w,remaining:null,expired:true,reset:'リセット済み · 再取得待ち'}:w)}:s]}));}
  function fresh(s){return !!s?.capturedAt && Date.now()-s.capturedAt<125000;}
  function percent(v){return typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100?v:null;}
  function value(v){return percent(v)===null?'—':`${Math.round(v)}%`;}
@@ -53,6 +72,7 @@
   const part=key=>deadline.find(p=>p.type===key)?.value;
   const notice=tibo?`<a class="global-reset-notice" href="${escape(tibo.url)}" target="_blank" rel="noopener noreferrer" title="${escape(tibo.title)}"><strong>${ja?'グローバルリセット予定':'Global reset expected'}</strong><span>${ja?Number(part('month'))+'月'+Number(part('day'))+'日':part('day')+'/'+part('month')} ${part('hour')}:${part('minute')} JST${ja?'まで':' deadline'}</span><small>Tibo 𝕏 ↗ · ${ja?'個別の回復時刻は未確定':'Individual timing unconfirmed'}</small></a>`:'';
   const s=data[id],prepaid=(s?.extras||[]).find(e=>e.label==='使用クレジット'),hasMonthly=id==='claude'&&(s?.extras||[]).some(e=>e.label==='追加使用クレジット'||e.label==='月間支出上限'),items=[...(s?.extras||[])].filter(e=>!(hasMonthly&&e.label==='使用クレジット')&&!(id==='claude'&&e.label==='月間支出上限'&&(s?.extras||[]).some(x=>x.label==='追加使用クレジット'&&x.monetaryUnit==='USD'&&x.monetaryValues)));if(id==='chatgpt'&&s&&s.status!=='login'&&!items.some(e=>e.label==='利用上限のリセット'))items.push({label:'利用上限のリセット',value:'利用不可 0',detail:''});if(id==='chatgpt')items.push({label:'OpenAI dots'});items.sort((a,b)=>id==='chatgpt'?((a.label==='利用上限のリセット'?1:0)-(b.label==='利用上限のリセット'?1:0)):0);const entries=items.map(e=>{
+   if(id==='claude'&&halfRate(e))return holidayRow(s,ja,Date.now());
    if(e.label==='OpenAI dots'){const help=L.language()==='ja'?'dotとの会話はChatGPT枠に計上されず、委譲したWork/Codexタスクは各製品の枠に計上されます。高度な作業にはプランごとの利用枠があります。dot独自の残量・リセットは未取得です。':'Dot conversations do not count toward ChatGPT usage; delegated Work/Codex tasks count toward each product. Deeper work has a plan allowance. Separate dot remaining usage and reset are unavailable.';return `<div class="extra-row dots-info inline-scroll" tabindex="0" title="${escape(help)}"><span class="inline-scroll-text"><a class="extra-action" href="https://chatgpt.com/dots" target="_blank" rel="noopener noreferrer">dots ↗</a> · ${L.language()==='ja'?'委譲タスクはWork/Codex枠へ':'Delegated tasks use Work/Codex pools'}</span></div>`;}
    const moneyBudget=id==='claude'&&e.label==='月間支出上限',monthly=id==='claude'&&(e.label==='追加使用クレジット'||moneyBudget),monthlyUsed=monthly&&(settings.usageDisplay?settings.usageDisplay==='used':s?._usageDisplay==='used'),finite=n=>typeof n==='number'&&Number.isFinite(n),m=e.monetaryValues,money=monthly&&(moneyBudget&&e.unit==='USD'||e.monetaryUnit==='USD'&&e.unitEvidence==='user-observed-monthly-cap-50USD-5000-100USD-10000')&&m&&[m.limit,m.used,m.remaining].every(finite)&&m.limit>=0&&m.used>=0&&Math.abs(m.limit-m.used-m.remaining)<.011,raw=money?m:e.rawValues||{},used=finite(raw.used)?raw.used:finite(raw.limit)&&finite(raw.remaining)?raw.limit-raw.remaining:null,balanceGuide=id==='claude'&&e.label==='使用クレジット',moneyText=n=>'$'+n.toFixed(2),shownExtraValue=money?(monthlyUsed?(L.language()==='ja'?'今月 ':'This month ')+moneyText(m.used)+' / '+(L.language()==='ja'?'上限 ':'Limit ')+moneyText(m.limit):(L.language()==='ja'?'上限まで ':'Until cap ')+moneyText(m.remaining)):moneyBudget?(L.language()==='ja'?'月間枠の値は未取得':'Monthly allowance unavailable'):monthlyUsed?(used!==null&&used>=0?'使用済み '+used.toLocaleString(L.locale(),{maximumFractionDigits:6}):(L.language()==='ja'?'使用量未取得':'Used amount unavailable')):e.value,baseBar=money&&m.limit>0?Math.max(0,Math.min(100,m.remaining/m.limit*100)):e.barPercent,shownBarPercent=monthlyUsed&&typeof baseBar==='number'?100-baseBar:baseBar;
 
